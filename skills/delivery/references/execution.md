@@ -114,6 +114,8 @@ while polishing unrelated details.
    inspect and existing evidence. They remain read-only unless assigned a fix and do not recursively
    delegate. Routine localized changes may use owner verification where the local policy permits;
    substantial features retain independent QA; critical changes retain domain/architecture and QA.
+   Select discipline-specific reviewers or criteria for the affected boundary through
+   [specialist routing](specialist-routing.md); routing does not dispatch agents or expand scope.
 7. Fix accepted findings and recheck the affected invariant and changed diff. Broaden tests/review only
    if the fix changes broader behavior, invalidates evidence or exposes a new risk. Do not rerun an
    unchanged full suite merely because a new reviewer joined.

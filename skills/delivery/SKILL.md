@@ -34,6 +34,7 @@ If no contract exists, run setup only when the user asks to configure delivery o
 - Keep planning maturity, delivery progress and rollout exposure separate. Readiness and ordering do not grant scope approval or execution authorization.
 - Repository-specific paths, providers, models, effort, task topology and eligibility live in the repository contract. Do not replace them with global constants or infer authorization from configuration alone.
 - Read only what the selected mode needs. Planning owns feature shaping; readiness owns assessment criteria; execution owns dispatch, model/effort enforcement, verification, bug handling and agent coordination. Sequence orchestration uses execution rather than redefining it.
+- Delivery coordinates discipline-specific capabilities without duplicating their methods. When planning, readiness or review meets material design, data, tenancy, API, testing or security uncertainty, read [specialist routing](references/specialist-routing.md). Contributions return to the canonical feature; missing optional skills do not require installation or change approval.
 - Consequential actions remain bounded by the user's authorization and host/repository rules. Completion does not authorize deployment or exposure.
 
 ## Companion entry points
