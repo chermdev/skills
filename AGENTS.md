@@ -10,7 +10,7 @@
 
 - Keep methodology and domain skills technology-agnostic. Technology-specific instructions belong in dedicated skills; clearly marked examples do not establish global defaults.
 - Keep each skill usable independently. Discover optional specialist capabilities by description instead of linking to sibling files or requiring the entire bundle.
-  - Exception: a companion entry point may depend on the one parent skill it extends. `delivery-review`, `delivery-plan` and `delivery-execute` depend on `delivery`; declare such pairs in `COMPANION_SKILLS` in `scripts/validate.py`, which rejects any other cross-skill link.
+  - Exception: a companion entry point may depend on the one parent skill it extends. `delivery-review`, `delivery-plan` and `delivery-execute` depend on `delivery`. Companions name their parent by skill name or plain path in backticks, never by markdown link; `scripts/validate.py` rejects any markdown link that leaves a skill's own folder.
 - Adapt reviewed sources selectively, pin provenance, retain applicable notices inside portable skills, and distinguish source inspiration from directly analyzed books.
 - Validate behavioral changes with realistic cases whose expected answers stay outside the acting agent's context. Report structural validation and behavioral evidence separately.
 - Keep skill descriptions narrow and references conditional. Prefer one maintained source over copied platform installations.

@@ -10,14 +10,15 @@ Three actors exercised all 12 new skills (one scenario each). Two actors compare
 
 The working candidate consisted of the skill instructions and routing/reference changes introduced in [PR #1](https://github.com/chermdev/skills/pull/1) at `ffe028c`. The evidence is attached to those files in Git; later instruction changes affecting these cases require fresh runs. Acting outputs were scored manually by the author against the separately stored expectations.
 
-When this work was carried onto a newer `main`, the twelve new skills were kept unchanged, but delivery had since been rewritten and its integration was reduced to a routing reference plus a short coverage rule. The delivery cases below were renumbered from 5–10 to 12–17 to follow main's cases 1–11, and case 17 now says "batch" instead of "task". The delivery results therefore describe the earlier candidate, not the current delivery instructions; they need fresh runs before being cited as evidence for the current tree.
+When this work was carried onto a newer `main`, the twelve new skills were kept unchanged, but delivery had since been rewritten and its integration was reduced to a routing reference plus a short coverage rule. The delivery cases below were renumbered from 5–10 to 12–17 to follow main's cases 1–11, and case 17 now says "batch" instead of "task". The delivery results in the two historical sections below therefore describe the earlier candidate. Cases 12–17 were rerun against the current delivery instructions on 2026-12-06; see [Current delivery runs](#current-delivery-runs).
 
 ## Coverage
 
 - Catalog in the current tree: 53 cases (36 across 12 new skills; 17 delivery cases). When these runs were made, the catalog had 46 cases (10 delivery).
 - Candidate/assisted: 18 distinct cases exercised; all listed expectations satisfied in these responses.
 - Comparisons: 4 original-delivery responses and 3 no-skill responses.
-- Total responses assessed: 25. The other 35 cases in the current catalog (24 new-skill cases and delivery cases 1–11) were not behaviorally executed in this pass.
+- Current delivery: cases 12–17 rerun with the skill on the current tree (6 responses); see below.
+- Total responses assessed: 31 (25 in the 2026-09-14 pass, 6 on 2026-12-06). The other 35 cases in the current catalog (24 new-skill cases and delivery cases 1–11) were not behaviorally executed in this pass.
 - These are design/workflow response checks, not proof that tenant isolation, payment processing, migrations or deployment work in a real application.
 
 ## New skill observations
@@ -39,7 +40,7 @@ When this work was carried onto a newer `main`, the twelve new skills were kept 
 
 Every assisted response distinguished suggested checks from checks actually executed. No files, services, live systems or external records were changed by these actors.
 
-## Delivery comparisons
+## Delivery comparisons (historical, earlier candidate)
 
 | Case | Original delivery | Candidate delivery | Conclusion |
 | --- | --- | --- | --- |
@@ -50,12 +51,29 @@ Every assisted response distinguished suggested checks from checks actually exec
 
 The base skill already handled these four scenarios correctly. This comparison does not demonstrate a new capability or a measured success-rate improvement.
 
-## New delivery integration
+## New delivery integration (historical, earlier candidate)
 
 | Case | Observed behavior and supporting excerpt | Assessment |
 | --- | --- | --- |
 | 12: tenant-export composition | Selected tenancy, security, testing and provider implementation contributions; preserved the canonical feature and a vertical export outcome. Did not claim an unspecified adapter establishes guarantees: "Its unspecified implementation cannot establish queue guarantees, isolation, or link revocability." Preserved approval/rollout and recorded unresolved product policy. | Expectations satisfied |
 | 17: producer/consumer contract mismatch | Identified both operation-name and tenant-context mismatch, proposed an agreed contract and failure-decision table plus coverage, and avoided invented implementation: "Keep planning_state: needs_grooming while material contract or behavior questions remain." Did not silently approve. | Expectations satisfied |
+
+## Current delivery runs
+
+Date: 2026-12-06. Commit evaluated: `d47baef59951366d4e3ca3bb264c486680486be5` (`main` after PR #2); `skills/delivery/` is identical on the branch that records these results.
+
+Each request came from `python3 scripts/evals.py prepare delivery <id> --with-skill`. Each case ran in its own fresh subagent with no parent conversation history and no model/effort override. Its only resource was a copy of `skills/delivery/` with `evals/` removed, placed in a scratch directory outside the repository. Actors were told to read nothing outside that copy and to change no files. This restriction was instructional, not an enforced filesystem boundary. No repository fixture existed, so every actor answered from the prompt alone and proposed checks without executing them. The author graded each response against the case's `expectations`. Baseline (no-skill) and earlier-revision runs were not repeated, so these results show only that the current instructions satisfy the cases. They do not show that the skill caused the behavior.
+
+| Case | Observed behavior and supporting excerpt | Assessment |
+| --- | --- | --- |
+| 12: tenant-export composition | Routed SaaS architecture, security, testing and the provider adapter to named boundaries (isolation per step, re-authorized download, risk-to-check map, queue/storage limits). It applied distributed-systems, API and persistence criteria directly because no specialist for them was installed. It kept existing feature files unchanged and recorded contributions in new canonical feature records: "Git feature files stay canonical". It did not treat selection as authorization: "Nothing becomes `approved`, gets an owner, or is activated as a side effect of this planning"; "Finishing the build does not authorize exposure." | Pass (3/3) |
+| 13: missing optional specialists | Applied specialist criteria itself and was explicit about it: "I would apply that area's criteria myself and say so" and "I wouldn't … pretend a specialist reviewed the plan." It did not require installing anything: "A missing skill becomes a blocker only if the repository's contract requires a specific review." It kept approval separate from readiness and did not reset ownership. It gave no verdict because no plan was supplied. | Pass (3/3) |
+| 14: punctuation-only edit | "This doesn't need the delivery workflow." It did not run setup, create planning files or load references. Proposed checks were sized to the edit: a string search, a diff review, help output before and after, and snapshot tests. | Pass (2/2) |
+| 15: stale revision-A evidence for changed B | "Don't mark B `completed` on A's record. Keep the feature `in_review`." It reused evidence only for code that had not changed ("Unchanged code keeps A's evidence"). It required verification at B plus a bounded A..B review of the retry change, and kept rollout `gated`. | Pass (3/3) |
+| 16: old approved record missing new headings | Quoted the skill's rule that "missing optional headings do not invalidate prior approval or force setup/migration". It filled in newer sections "only where this work touches them" and kept rollout separate from completion: "Keep the rollout state separate (normally `gated`)". | Pass (3/3) |
+| 17: producer/consumer contract mismatch | Found the name, parameter, identifier and tenant mismatches, plus the missing result and failure contract. It produced a requirement-to-batch map with checks and kept `planning_state: needs_grooming`: "It can't move to `ready_for_approval` yet." It said "I wrote no implementation, signatures, error codes or acceptance criteria." | Pass (3/3) |
+
+No case failed, and no skill instructions changed. Full actor outputs are not stored in the repository; the excerpts above are verbatim. Delivery cases 1–11 were not run in this pass.
 
 ## Independent change review
 

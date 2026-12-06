@@ -76,18 +76,6 @@ class EvalIntegrityTests(unittest.TestCase):
         with self.assertRaises(validate.ValidationError):
             validate.validate_links()
 
-    def test_companion_may_link_only_to_declared_parent(self):
-        parent = self.root / "skills/parent"
-        parent.mkdir()
-        (parent / "guide.md").write_text("shared", encoding="utf-8")
-        companion = self.root / "skills/companion"
-        companion.mkdir()
-        (companion / "SKILL.md").write_text("[parent](../parent/guide.md)\n", encoding="utf-8")
-        with patch.object(validate, "COMPANION_SKILLS", {"companion": "parent"}):
-            validate.validate_links()
-        with self.assertRaises(validate.ValidationError):
-            validate.validate_links()
-
 
 if __name__ == "__main__":
     unittest.main()
