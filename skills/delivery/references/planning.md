@@ -50,6 +50,11 @@ states its result, owned component/function boundary, dependencies and finishing
 batch that fits one focused session with only its feature and relevant contracts in context; do
 not promise a fixed duration or token budget without evidence.
 
+Before approval, name each batch's actual files to create, modify or test after inspecting the
+repository, and the contracts it consumes or produces when another batch depends on them. Map every
+material acceptance requirement to a batch and its finishing check; an unmapped requirement or an
+unresolved contract stays an open decision, not a TODO/TBD inside an approved batch.
+
 Before dispatch, compare adjacent batches for shared files, components, consumers and test setup.
 Combine closely related changes when one owner can implement and verify them together. For example,
 update a shared selector and its already-approved consumers in one coherent pass instead of sending
