@@ -15,12 +15,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS_ROOT = ROOT / "skills"
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MARKDOWN_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
-# Companion entry points may depend on their declared parent skill; every other skill is standalone.
-COMPANION_SKILLS = {
-    "delivery-review": "delivery",
-    "delivery-plan": "delivery",
-    "delivery-execute": "delivery",
-}
 
 
 class ValidationError(Exception):
@@ -121,10 +115,7 @@ def validate_links() -> None:
                 )
             if path.is_relative_to(SKILLS_ROOT):
                 skill_name = path.relative_to(SKILLS_ROOT).parts[0]
-                allowed = [SKILLS_ROOT / skill_name]
-                if skill_name in COMPANION_SKILLS:
-                    allowed.append(SKILLS_ROOT / COMPANION_SKILLS[skill_name])
-                if not any(resolved.is_relative_to(root) for root in allowed):
+                if not resolved.is_relative_to(SKILLS_ROOT / skill_name):
                     raise ValidationError(
                         f"{path.relative_to(ROOT)}: skill resource must be portable: {raw_target!r}"
                     )
