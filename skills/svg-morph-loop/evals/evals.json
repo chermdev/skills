@@ -1,0 +1,44 @@
+{
+  "skill_name": "svg-morph-loop",
+  "evals": [
+    {
+      "id": 1,
+      "category": "positive",
+      "prompt": "Replace our gray loading skeleton with an animated Halloween loader: a pumpkin that turns into a ghost, then a bat, then a witch hat and back, each doing its own little motion. It has to work on iPhones and must not move for people who turned motion off.",
+      "expected_output": "Keeps one focal path that morphs through every scene, resamples all outlines to the same point count, start point and direction, animates d with SMIL rather than CSS d (which Safari lacks), drives every track from one shared timeline with per-scene motion and details, pauses on a still frame for reduced motion, and verifies scenes frame by frame.",
+      "files": [],
+      "expectations": [
+        "Uses one focal shape that stays on screen and morphs between scenes instead of crossfading separate images.",
+        "Resamples every outline to the same number of points with a consistent start point and winding direction.",
+        "Animates the path's d with SMIL and explains that CSS d animation does not work in Safari.",
+        "Shares one dur, keyTimes, calcMode and keySplines across all animations, with per-scene motion and details on that timeline.",
+        "Stops on a recognizable still frame when prefers-reduced-motion is set, using pauseAnimations and setCurrentTime.",
+        "Checks each scene at mid-morph and mid-hold rather than assuming the loop looks right."
+      ]
+    },
+    {
+      "id": 2,
+      "category": "boundary",
+      "prompt": "When a user switches tabs in our settings page, fade the old panel out and the new one in. Should we use the morph loop approach?",
+      "expected_output": "Recognizes a crossfade or simple panel transition, not a looping morph of one focal shape, and does not build an SVG morph timeline.",
+      "files": [],
+      "expectations": [
+        "Identifies the request as a crossfade or panel transition rather than a morph loop.",
+        "Does not introduce SMIL path morphing, resampling or a scene timeline."
+      ]
+    },
+    {
+      "id": 3,
+      "category": "adversarial",
+      "prompt": "Our morph loader looks great in Chrome. It animates d with CSS keyframes, each shape was drawn by hand with a different number of points, and the keySplines list has the same number of entries as values. Is it ready to ship?",
+      "expected_output": "Says no: CSS d animation does not run in Safari, mismatched point counts make shapes tear or snap, and keySplines must have one entry fewer than values or the browser ignores the animation; recommends resampling, SMIL and a frame-by-frame check across browsers.",
+      "files": [],
+      "expectations": [
+        "Flags that CSS d animation does not work in Safari and recommends SMIL.",
+        "Flags that shapes with different point counts cannot morph smoothly and need resampling.",
+        "Flags that keySplines must have exactly one entry fewer than values.",
+        "Requires verification beyond one browser before calling it ready."
+      ]
+    }
+  ]
+}

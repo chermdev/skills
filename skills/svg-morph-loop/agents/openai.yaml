@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Morph Loop"
+  short_description: "Loop one SVG shape through morphing characters"
+  default_prompt: "Use $svg-morph-loop to build a looping SVG loader where one shape morphs through themed characters, each with its own motion, then verify every scene frame by frame."
