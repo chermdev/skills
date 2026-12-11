@@ -11,6 +11,7 @@ A canonical collection of independent Agent Skills.
 The three autocomplete entry points require `delivery`, which owns their shared rules. Models, effort, task topology and authorization remain repository-specific.
 - [`opengraph-design`](skills/opengraph-design/SKILL.md): Design branded social preview images using existing site assets, deliberate composition, and verified metadata.
 - [`svg-morph-loop`](skills/svg-morph-loop/SKILL.md): Loop one SVG shape through morphing characters or objects, each scene with its own motion, verified frame by frame.
+- [`character-state-morph`](skills/character-state-morph/SKILL.md): Morph an animated character's parts between states (thinking, listening, done…) as one continuous transformation, never a fade, verified with filmstrips.
 
 ## Agnostic engineering disciplines
 

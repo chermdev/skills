@@ -1,0 +1,57 @@
+{
+  "skill_name": "character-state-morph",
+  "evals": [
+    {
+      "id": 1,
+      "category": "positive",
+      "prompt": "Our AI assistant has a little face (two eyes and a mouth). When it is thinking the face is replaced by three dots, when it listens we show three bars, and when it finishes we show a checkmark. Right now we crossfade between these and it looks cheap. Make the switches feel like the face itself turns into each thing.",
+      "expected_output": "Keeps the body fixed and reuses the same three parts for every state; replaces crossfades with a staged morph (round into spheres in place, travel to the nearest slot by minimum distance, grow into the target shape) with overlapping stages; builds the checkmark by merging into one sphere at the joint and extending strokes, reversing on exit; starts each state's loop during the arrival from the morph's end value; and verifies with filmstrips of every state pair.",
+      "files": [],
+      "expectations": [
+        "Uses the same fixed set of parts for every state and never fades a part in or out.",
+        "Describes a staged transition: become spheres in place, travel to the nearest slot, grow into the new shape, with the stages overlapping.",
+        "Assigns parts to target slots by proximity so that, for example, the mouth takes the middle bar and the eyes take the sides.",
+        "Forms the checkmark by merging parts into one point and extending strokes from it, and reverses that when leaving.",
+        "Starts the looping motion of a state while the parts are still arriving instead of after a pause.",
+        "Verifies the result with frame captures for each pair of states rather than a single live viewing."
+      ]
+    },
+    {
+      "id": 2,
+      "category": "positive",
+      "prompt": "Review this: our mascot's sleep state shows z's and a drool drop, celebrate shows confetti, and the sparkle on its head spins while it works. When the state changes, the z's, drool and confetti just disappear, and the sparkle snaps back to its normal size. Also the sparkle wobbles while spinning. What should change?",
+      "expected_output": "Turns z's and confetti into emitters that stop emitting on exit while live particles finish; makes the drool retract along its own motion; gives the sparkle per-state targets (position, size, color, spin speed) that it eases toward, with spin driven by speed that brakes and settles on a symmetric angle; and diagnoses the wobble as rotation around a point that is not the drawing's visual center.",
+      "files": [],
+      "expectations": [
+        "Says particles should stop being emitted when the state ends while existing particles finish their animation.",
+        "Says continuous effects like the drool should retract or fade through their own motion instead of disappearing.",
+        "Gives the accessory a target per state and eases position, size, color and spin toward it instead of swapping.",
+        "Explains the wobble as rotation around a point other than the shape's true visual center and asks to center it."
+      ]
+    },
+    {
+      "id": 4,
+      "category": "positive",
+      "prompt": "When our assistant stops 'working' (three dots orbiting) and goes back to its face, sometimes the dots slow down and then jump backwards a bit to reach the eyes and mouth. It depends on when the state changes. How should the exit work?",
+      "expected_output": "Explains that the parts must keep their orbital momentum: keep turning the same way while braking and spiral into the slots ahead of them, picking the assignment that needs the least forward travel and matching the initial settle speed to the current spin; never reverse. Recommends testing the switch at many phases of the spin and checking numerically that each part's angle never decreases.",
+      "files": [],
+      "expectations": [
+        "Says the parts should continue rotating in the same direction while decelerating instead of travelling straight to the nearest slot.",
+        "Chooses target slots ahead of each part in the direction of motion, minimizing the forward distance.",
+        "Matches the start of the settle to the speed the parts already had.",
+        "Recommends switching states at many different moments of the spin and checking that no part's angle ever moves backward."
+      ]
+    },
+    {
+      "id": 3,
+      "category": "negative",
+      "prompt": "Build a looping loading animation where a snowball turns into a snowman, then a tree, then a star, then back to the snowball.",
+      "expected_output": "Recognizes this as a looping decorative silhouette morph rather than a character switching between interactive states, and does not apply the state-transition model; it should point to a looping shape-morph approach instead.",
+      "files": [],
+      "expectations": [
+        "Identifies the request as a looping decorative morph rather than state transitions of a character.",
+        "Does not prescribe the spheres-travel-grow state transition model for this loop."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character State Morph"
+  short_description: "Morph a character's parts between states as one fluid gesture"
+  default_prompt: "Use $character-state-morph to design the transitions between my assistant avatar's states so the same parts always transform (never fade), then verify every state pair with a filmstrip."
