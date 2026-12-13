@@ -14,6 +14,15 @@ If the user asks what to plan next, or names Linear, Plane, GitHub, or another c
 
 Do not treat tracker priority alone as implementation readiness. A high-priority item with unresolved behavior first becomes a decision, research, or prototype step.
 
+## Keep configured tracker mirrors linked
+
+When `config.yaml` declares a tracker as canonical or mirror for plans or features:
+
+1. When creating a plan, look for the matching tracker project or milestone (by provider reference first, then outcome and scope) and record it in the plan's tracker reference field. Record `null` with a reason only when none exists.
+2. If the repository records a standing authorization for mirror writes (for example in its execution policy), apply it: create or link the project or milestone when the plan is created, and create or update one feature issue per feature when the owner approves the plan, storing each provider ID in the feature record.
+3. Without that authorization, list the pending mirror actions in the plan and in the handoff, and ask once; never write to the tracker implicitly.
+4. When a tracker item has no repository plan, add it as intake with its provider reference instead of ignoring it.
+
 ## Groom before slicing
 
 For a plan with `planning_state: intake` or `needs_grooming`:
