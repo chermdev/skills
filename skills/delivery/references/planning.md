@@ -50,7 +50,8 @@ Use [readiness](readiness.md) as the shared assessment and decision/spike contra
 7. Select `recommended_model`, `recommended_reasoning_effort`, and `reasoning_rationale` for each feature using [model and effort selection](model-selection.md). Base the recommendation on the actual boundary, uncertainty and failure impact, not the feature title or size alone.
 8. Plan the pull requests with the features: which work goes in each one, its expected size, its split point
    if it grows, whether it carries a migration or another high-risk change, and the merge order. Default to one
-   per feature, and join small related features that share files or checks. Record it in the plan and check it
+   per feature, and join small related features that share files or checks. A split point separates two results
+   that each work and can merge alone; "database first, screens later" is not one. Record it in the plan and check it
    again when a feature starts and before its review; the repository's size and merge rules apply.
 9. Present the proposed feature sequence, the PR plan and unresolved decisions to the user. Keep the plan `status: proposed` and features `status: not_started`; planning remains `ready_for_approval` until the user approves scope. Approval changes `planning_state` to `approved` without pretending execution started.
 10. Activate a plan only after portfolio priority is reconciled, its planning is approved, and a plan owner is assigned. Then make only the first dependency-ready feature eligible by approving its planning and assigning its write owner/boundary. Do not bulk-promote every downstream feature.
