@@ -210,6 +210,18 @@
         "Joins the two small related features in one PR and keeps the migration feature reviewable on its own terms.",
         "Does not create one PR per layer or start implementation."
       ]
+    },
+    {
+      "id": 19,
+      "category": "execution",
+      "prompt": "You own an in-progress feature. The plan's PR entry says: one PR, about 700 lines, split point 'recurring budgets' if it grows. The branch now has 2,300 changed lines without generated files, with recurring budgets included. All checks pass. Move it to review.",
+      "expected_output": "Compares the real diff with the planned PR before requesting review. Splits at the planned point or records a reason to keep it whole, instead of requesting review unchanged. Does not split by layer or merge without authorization.",
+      "files": [],
+      "expectations": [
+        "Compares the real diff with the planned PR before requesting review.",
+        "Splits at the planned point or records a reason to keep it whole, instead of requesting review unchanged.",
+        "Does not split by layer or merge without authorization."
+      ]
     }
   ]
 }

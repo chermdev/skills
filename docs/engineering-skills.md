@@ -49,6 +49,8 @@ flowchart TD
     I --> RF[refactoring]
     V --> T[software-testing]
     V --> S[security-review]
+    P --> PR[pull-requests]
+    V --> PR
     V --> C[code-review]
     V --> R[production-readiness]
     A[skill-authoring] -. evaluates instructions .-> D

@@ -99,6 +99,7 @@ while polishing unrelated details.
    WIP and rollout. Confirm that actual model/effort satisfy the coordinator's
    [execution settings gate](model-selection.md#apply-at-execution). Do not start implementation
    under an unresolved mismatch; preserve prior work while the coordinator resolves it.
+   Check that the plan's PR entry for this feature still fits: contents, expected size, risk and order.
 3. Inspect integration points and define a finite acceptance matrix. UI work identifies the affected
    journey and required visual/interaction states; persistence/security work identifies actual boundary
    and failure cases. Separate an unrelated discovered feature instead of silently expanding scope.
@@ -110,7 +111,8 @@ while polishing unrelated details.
 5. Run the repository's required checks for the changed behavior. Reuse the existing runtime. Prepare
    short UI action sequences and inspect meaningful transitions, final states and failures; do not
    capture/dump the entire interface after every action. Respect an explicit tool preference.
-6. Obtain the configured review for this risk. Reviewers get a fixed diff/commit, the invariant to
+6. Before review, compare the real diff with the planned PR. If it grew past the plan, split it at the
+   planned point or record why it stays whole. Then obtain the configured review for this risk. Reviewers get a fixed diff/commit, the invariant to
    inspect and existing evidence. They remain read-only unless assigned a fix and do not recursively
    delegate. Routine localized changes may use owner verification where the local policy permits;
    substantial features retain independent QA; critical changes retain domain/architecture and QA.
