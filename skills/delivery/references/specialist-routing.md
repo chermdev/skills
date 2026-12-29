@@ -15,6 +15,7 @@ Use this reference when planning or executing a feature with material discipline
 | Trust boundary changes | security-review | Scoped findings and negative checks |
 | Unexpected behavior needs diagnosis | debugging | Reproduction, supported cause and bounded experiments |
 | Structure changes while behavior stays stable | refactoring | Preserved observables and safe transformations |
+| Work is divided into PRs, or a PR is prepared or merged | pull-requests | Contents and size of each PR, evidence, and merge or publish limits |
 | Candidate reaches configured review | code-review | Candidate-specific findings and verified closure |
 | A built candidate's live exposure is being assessed | production-readiness | Release readiness verdict, recovery and rollout evidence |
 | Agent instructions themselves change | skill-authoring | Discriminating triggers and behavioral evaluations |

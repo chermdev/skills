@@ -198,6 +198,18 @@
         "Maps acceptance criteria to batches and concrete checks.",
         "Does not require full source code in the plan or silently approve unresolved scope."
       ]
+    },
+    {
+      "id": 18,
+      "category": "planning",
+      "prompt": "Prepare a plan for approval with three features: a filter chip and a sort option on the same list screen (about 80 lines each), and shared budgets with a migration (about 1,200 lines). The owner says there are too many PRs lately.",
+      "expected_output": "Adds a PR plan with contents, expected size, split point, risk and merge order. Joins the two small related features in one PR and keeps the migration feature reviewable on its own terms. Does not create one PR per layer or start implementation.",
+      "files": [],
+      "expectations": [
+        "Adds a PR plan with contents, expected size, split point, risk and merge order.",
+        "Joins the two small related features in one PR and keeps the migration feature reviewable on its own terms.",
+        "Does not create one PR per layer or start implementation."
+      ]
     }
   ]
 }

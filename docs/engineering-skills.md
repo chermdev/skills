@@ -20,6 +20,7 @@ The user's existing `delivery` is the orchestrator. Preserve `Horizon -> Outcome
 | distributed-systems | Cross-process guarantees, partial failure, ordering and reconciliation | Unnecessary services or infrastructure |
 | software-testing | Risk-to-check mapping, test adequacy and observed evidence | One tool or universal test-first mandate |
 | security-review | Trust boundaries, scoped findings and negative checks | Certification or unrestricted live exploitation |
+| pull-requests | What goes in each PR, evidence before review, merge and publish limits | Judging the code, permission to merge or deploy |
 | code-review | Candidate-specific review, severity and finding closure | Automatic posting, approval or merge |
 | production-readiness | Operational evidence, recovery and readiness verdict | Release authorization or deployment |
 | debugging | Reproduction, evidence and bounded hypotheses | Unrequested fixes during diagnosis |

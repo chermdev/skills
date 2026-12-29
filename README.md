@@ -24,6 +24,7 @@ The three autocomplete entry points require `delivery`, which owns their shared 
 | [distributed-systems](skills/distributed-systems/SKILL.md) | Partial failure, ordering and reconciliation |
 | [software-testing](skills/software-testing/SKILL.md) | Risk-based verification and test adequacy |
 | [security-review](skills/security-review/SKILL.md) | Trust boundaries and concrete security findings |
+| [pull-requests](skills/pull-requests/SKILL.md) | Contents, size, evidence and merge limits of each PR |
 | [code-review](skills/code-review/SKILL.md) | Candidate review and verified finding closure |
 | [production-readiness](skills/production-readiness/SKILL.md) | Release and operational readiness of a built candidate (not plan readiness) |
 | [debugging](skills/debugging/SKILL.md) | Evidence-based diagnosis and bounded experiments |

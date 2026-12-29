@@ -49,6 +49,11 @@ Describe dependency order and genuinely independent branches. `parallelizable_wi
 authorize execution or reserve WIP. Name the contract-freeze record required before any parallel
 window; without an approved current record, execute serially.
 
+## Pull requests
+
+| PR | Features and result | Expected size | Split point if it grows | Migration or high risk | Merges after |
+| -- | ------------------- | ------------- | ----------------------- | ---------------------- | ------------ |
+
 ## Rollout
 
 Record gates, safe defaults, migration/deployment order, rollback, and authorization boundary.
