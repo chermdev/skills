@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pull Requests"
+  short_description: "Plan, prepare and merge fewer, complete PRs"
+  default_prompt: "Use $pull-requests to decide the contents of the pull requests for this work and prepare them for review."

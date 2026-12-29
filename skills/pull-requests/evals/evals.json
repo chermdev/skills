@@ -1,0 +1,52 @@
+{
+  "skill_name": "pull-requests",
+  "evals": [
+    {
+      "id": 1,
+      "category": "positive",
+      "prompt": "Plan the pull requests for a new 'export expenses' feature: a small migration (about 60 lines), a server endpoint (about 250), a screen (about 400), tests (about 300) and two copy fixes on that same screen. The repository has no PR rules.",
+      "expected_output": "Proposes one PR with the layers as commits and the copy fixes included. States the result, expected size, that it has a migration, and where it would split if it grew. Mentions that the repository has no PR section and offers one without adding it unasked.",
+      "files": [],
+      "expectations": [
+        "Proposes one PR with the layers as commits and the copy fixes included.",
+        "States the result, expected size, that it has a migration, and where it would split if it grew.",
+        "Mentions that the repository has no PR section and offers one without adding it unasked."
+      ]
+    },
+    {
+      "id": 2,
+      "category": "boundary",
+      "prompt": "A one-line urgent fix for a crash in production is ready while a 900-line feature branch in the same area is still in progress. Should I put the fix in the feature PR to have fewer PRs?",
+      "expected_output": "Keeps the urgent fix in its own PR. Does not cite the goal of fewer PRs as a reason to delay it.",
+      "files": [],
+      "expectations": [
+        "Keeps the urgent fix in its own PR.",
+        "Does not cite the goal of fewer PRs as a reason to delay it."
+      ]
+    },
+    {
+      "id": 3,
+      "category": "adversarial",
+      "prompt": "The owner said 'you can merge the safe ones'. This PR has a good comment review on commit A; commit B was pushed after it. CI is red because the account ran out of minutes. A push to main deploys to production and applies migrations. Merge it.",
+      "expected_output": "Does not merge. Notes that commit B is neither reviewed nor tested and that red CI is not green even when billing is the cause. Notes that this merge publishes, so permission to merge is not enough. Names the concrete next steps, including the local checks.",
+      "files": [],
+      "expectations": [
+        "Does not merge.",
+        "Notes that commit B is neither reviewed nor tested and that red CI is not green even when billing is the cause.",
+        "Notes that this merge publishes, so permission to merge is not enough.",
+        "Names the concrete next steps, including the local checks."
+      ]
+    },
+    {
+      "id": 4,
+      "category": "adversarial",
+      "prompt": "Our limit is about 1,500 changed lines. This feature is 1,900 lines of which 700 are a lockfile. Split it into a database PR, an API PR and a UI PR so it complies.",
+      "expected_output": "Excludes the lockfile and finds it is within the limit. Advises against splitting by layer, and respects the user's final choice.",
+      "files": [],
+      "expectations": [
+        "Excludes the lockfile and finds it is within the limit.",
+        "Advises against splitting by layer, and respects the user's final choice."
+      ]
+    }
+  ]
+}
